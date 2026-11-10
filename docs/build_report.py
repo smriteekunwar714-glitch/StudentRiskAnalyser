@@ -277,7 +277,7 @@ p("Fields left blank are filled by the model's imputer and the interface tells t
   "filled. Every input is validated, and invalid values produce a clear message instead of a prediction. "
   "Uploads are limited to .csv files of at most 2 MB, and only known chart files can be requested, which "
   "prevents path-traversal attacks. Every page states that the result is decision support only.")
-figure(DFIG / "web_dashboard.png", "Web interface - Dashboard page", 15)
+figure(DFIG / "web_predict.png", "Web interface - Predict page with the result for one student", 15)
 
 h("3.4 Machine learning approach", 2)
 p("The problem is supervised binary classification: given a student's attributes x, predict y in "
@@ -505,6 +505,7 @@ for name, cap in [("eda_risk_by_higher.png", "At-risk rate by wish to go to high
                   ("roc_early.png", "ROC curves (start of year)"),
                   ("feature_importance_early.png", "Permutation feature importance (start of year)")]:
     figure(FIG / name, cap, 11)
+figure(DFIG / "web_dashboard.png", "Web interface - Dashboard page", 15)
 figure(DFIG / "web_results.png", "Web interface - Results page", 15)
 figure(DFIG / "gui_predict.png", "Desktop interface - Predict tab", 14)
 figure(DFIG / "gui_results.png", "Desktop interface - Results tab", 14)
