@@ -1,0 +1,7 @@
+attribute,group,n,actual_at_risk_rate,flagged_rate,accuracy,precision,recall
+sex,F,80,0.125,0.25,0.825,0.4,0.8
+sex,M,50,0.2,0.4,0.76,0.45,0.9
+address,R,33,0.273,0.364,0.848,0.667,0.889
+address,U,97,0.113,0.289,0.784,0.321,0.818
+school,GP,84,0.083,0.214,0.845,0.333,0.857
+school,MS,46,0.283,0.478,0.717,0.5,0.846

@@ -1,0 +1,10 @@
+{
+  "rows_in": 649,
+  "duplicates_removed": 0,
+  "invalid_numeric_set_missing": 0,
+  "invalid_categorical_set_missing": 0,
+  "rows_without_G3_removed": 0,
+  "missing_values_left": 0,
+  "rows_out": 649,
+  "at_risk_rate": 0.1541
+}
