@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Data - Student Risk Analyser{% endblock %}
+{% block content %}
+<h1>Explore the data</h1>
+<p class="lead">649 students of the Portuguese language class from two secondary schools (UCI Student Performance data set).</p>
+
+<div class="gallery">
+  {% for file, caption in charts %}
+  <figure class="{{ 'wide' if file in ('model_comparison.png', 'swot.png', 'eda_correlation.png') else '' }}"><a href="/figures/{{ file }}" target="_blank"><img src="/figures/{{ file }}" alt="{{ caption }}" loading="lazy"></a>
+    <figcaption>{{ caption }}</figcaption></figure>
+  {% endfor %}
+</div>
+
+{% if rows %}
+<h2>Summary statistics</h2>
+<table>
+  <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in rows %}<tr>{% for c in columns %}<td>{{ r[c] }}</td>{% endfor %}</tr>{% endfor %}
+</table>
+{% endif %}
+{% endblock %}

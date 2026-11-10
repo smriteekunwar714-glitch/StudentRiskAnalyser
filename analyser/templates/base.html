@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- COMP09118_CW_CAMPUSxx_LastName_BannerID -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Student Risk Analyser{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="/">Student Risk Analyser</a>
+    <nav>
+      {% for href, label in nav %}
+        <a href="{{ href }}" class="{{ 'active' if request.path == href else '' }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap foot">
+  Decision support only: every result should be reviewed by a tutor together with the student's circumstances.
+  Data: UCI Student Performance (Cortez, 2008), CC BY 4.0.
+</footer>
+</body>
+</html>

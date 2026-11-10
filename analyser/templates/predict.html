@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% macro input(f) %}
+  <label for="{{ f.name }}">{{ f.label }}</label>
+  {% if f.kind == "number" %}
+    <input type="number" id="{{ f.name }}" name="{{ f.name }}" min="{{ f.min }}" max="{{ f.max }}" step="1"
+           value="{{ values.get(f.name, '') }}" placeholder="unknown">
+  {% else %}
+    <select id="{{ f.name }}" name="{{ f.name }}">
+      <option value="">unknown</option>
+      {% for o in f.options %}
+        <option value="{{ o }}" {{ 'selected' if values.get(f.name) == o else '' }}>{{ o }}</option>
+      {% endfor %}
+    </select>
+  {% endif %}
+{% endmacro %}
+{% block title %}Predict - Student Risk Analyser{% endblock %}
+{% block content %}
+<h1>Predict a student</h1>
+<p class="lead">Fill in what you know and leave the rest as "unknown"; missing values are filled with typical values from the training data.</p>
+
+<div class="split">
+  <form method="post" class="panel">
+    <div class="scenario">
+      <span>When:</span>
+      {% for key, spec in scenarios.items() %}
+        <label class="radio"><input type="radio" name="scenario" value="{{ key }}"
+          {{ 'checked' if scenario == key else '' }}
+          onchange="window.location='/predict?scenario={{ key }}'"> {{ spec.title }}</label>
+      {% endfor %}
+    </div>
+    <div class="grid">
+      {% for f in key_fields %}<div class="field">{{ input(f) }}</div>{% endfor %}
+    </div>
+    <details>
+      <summary>More details (optional)</summary>
+      <div class="grid">
+        {% for f in more_fields %}<div class="field">{{ input(f) }}</div>{% endfor %}
+      </div>
+    </details>
+    <div class="buttons">
+      <button type="submit">Assess risk</button>
+      <a class="button secondary" href="/predict?scenario={{ scenario }}">Clear</a>
+    </div>
+  </form>
+
+  <section class="panel result">
+    <h2>Result</h2>
+    {% if error %}
+      <div class="alert error">{{ error }}</div>
+    {% elif result %}
+      <div class="band band-{{ result.risk_band|lower }}">{{ result.risk_band }} risk</div>
+      <div class="prob">{{ "%.0f"|format(result.probability_at_risk * 100) }}%
+        <span>probability of failing</span></div>
+      <div class="meter"><div style="width: {{ result.probability_at_risk * 100 }}%"></div></div>
+      <p>Prediction: <strong>{{ result.prediction }}</strong></p>
+      <p class="muted">{{ result.imputed_fields|length }} of {{ result.n_features }} fields were not given and were
+        filled with typical values.</p>
+      <p class="muted">Model: {{ result.model.model }} ({{ result.model.title }}). Test set: accuracy
+        {{ "%.2f"|format(result.model.test_accuracy) }}, precision {{ "%.2f"|format(result.model.test_precision) }},
+        recall {{ "%.2f"|format(result.model.test_recall) }}.</p>
+    {% else %}
+      <p class="muted">The result will appear here.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

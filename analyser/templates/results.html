@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Results - Student Risk Analyser{% endblock %}
+{% block content %}
+<h1>Model results</h1>
+<p class="lead">Hold-out test set of 130 students (20 at risk). "At risk" is the positive class.
+Highlighted rows are the deployed models, chosen by cross-validated F1 on the training data.</p>
+
+<table>
+  <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in rows %}
+  <tr class="{{ 'row-selected' if selected.get(r.scenario) == r.model else '' }}">
+    {% for c in columns %}<td>{{ r[c] }}</td>{% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+
+<div class="gallery">
+  {% for file, caption in charts %}
+  <figure class="{{ 'wide' if file in ('model_comparison.png', 'swot.png', 'eda_correlation.png') else '' }}"><a href="/figures/{{ file }}" target="_blank"><img src="/figures/{{ file }}" alt="{{ caption }}" loading="lazy"></a>
+    <figcaption>{{ caption }}</figcaption></figure>
+  {% endfor %}
+</div>
+
+<h2>Fairness audit</h2>
+{% for sc, frows in fairness.items() %}
+<h3>{{ scenarios[sc].title }}</h3>
+<table>
+  <tr><th>Attribute</th><th>Group</th><th>n</th><th>Actual at-risk rate</th><th>Flagged rate</th><th>Precision</th><th>Recall</th></tr>
+  {% for r in frows %}
+  <tr><td>{{ r.attribute }}</td><td>{{ r.group }}</td><td>{{ r.n }}</td><td>{{ r.actual_at_risk_rate }}</td>
+      <td>{{ r.flagged_rate }}</td><td>{{ r.precision }}</td><td>{{ r.recall }}</td></tr>
+  {% endfor %}
+</table>
+{% endfor %}
+{% endblock %}

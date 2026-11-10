@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<p class="lead">Predicts which students are at risk of failing a course (final grade below 10 out of 20),
+so that tutors can offer support early.</p>
+
+{% if summary %}
+<div class="tiles">
+  <div class="tile"><span class="num">{{ summary.rows_out }}</span><span>students in the data set</span></div>
+  <div class="tile"><span class="num">{{ "%.1f"|format(summary.at_risk_rate * 100) }}%</span><span>at risk (failed)</span></div>
+  <div class="tile"><span class="num">{{ summary.duplicates_removed }}</span><span>duplicates removed</span></div>
+  <div class="tile"><span class="num">{{ summary.missing_values_left }}</span><span>missing values</span></div>
+</div>
+{% else %}
+<div class="alert">No results yet. Run <code>python main.py pipeline</code> first.</div>
+{% endif %}
+
+<h2>Deployed models</h2>
+{% if models %}
+<table>
+  <tr><th>Scenario</th><th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>Train / test</th></tr>
+  {% for m in models %}
+  <tr>
+    <td>{{ m.title }}</td><td>{{ m.model }}</td>
+    <td>{{ "%.3f"|format(m.test_accuracy) }}</td><td>{{ "%.3f"|format(m.test_precision) }}</td>
+    <td>{{ "%.3f"|format(m.test_recall) }}</td><td>{{ "%.3f"|format(m.test_f1) }}</td>
+    <td>{{ m.train_size }} / {{ m.test_size }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<div class="alert">No trained models found.</div>
+{% endif %}
+
+<div class="cards">
+  <a class="card" href="/predict"><h3>Predict a student</h3><p>Enter what you know about one student.</p></a>
+  <a class="card" href="/batch"><h3>Upload a class</h3><p>Predict every student in a CSV file.</p></a>
+  <a class="card" href="/results"><h3>Model results</h3><p>Confusion matrix, accuracy, precision, fairness.</p></a>
+  <a class="card" href="/data"><h3>Explore the data</h3><p>Charts of the 649 students used for training.</p></a>
+</div>
+{% endblock %}

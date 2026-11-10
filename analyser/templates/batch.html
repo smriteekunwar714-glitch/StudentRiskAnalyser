@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Batch - Student Risk Analyser{% endblock %}
+{% block content %}
+<h1>Upload a class</h1>
+<p class="lead">Upload a CSV file (comma or semicolon separated) with one student per row, using the
+UCI column names (e.g. <code>G1</code>, <code>failures</code>, <code>absences</code>). Missing columns are filled in;
+rows with invalid values are reported instead of predicted.</p>
+
+<form method="post" enctype="multipart/form-data" class="panel inline">
+  <select name="scenario">
+    {% for key, spec in scenarios.items() %}
+      <option value="{{ key }}" {{ 'selected' if scenario == key else '' }}>{{ spec.title }}</option>
+    {% endfor %}
+  </select>
+  <input type="file" name="file" accept=".csv" required>
+  <button type="submit">Predict</button>
+</form>
+
+{% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+
+{% if rows %}
+<div class="tiles">
+  <div class="tile"><span class="num">{{ n }}</span><span>rows in {{ filename }}</span></div>
+  <div class="tile"><span class="num">{{ n_ok }}</span><span>predicted</span></div>
+  <div class="tile"><span class="num">{{ n_risk }}</span><span>flagged at risk</span></div>
+  <div class="tile"><span class="num">{{ n - n_ok }}</span><span>rows with errors</span></div>
+</div>
+<p><a class="button" href="/batch/download/{{ token }}">Download all results (CSV)</a></p>
+<table>
+  <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for r in rows %}
+  <tr class="{{ 'row-risk' if r.prediction == 'At risk' else '' }} {{ 'row-error' if r.error else '' }}">
+    {% for c in columns %}
+      <td>{% if c == 'probability_at_risk' and r[c] != '' %}{{ "%.0f"|format(r[c] * 100) }}%{% else %}{{ r[c] }}{% endif %}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}
